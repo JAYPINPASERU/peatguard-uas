@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gambut Kita – Edukasi & Kuis Risiko Kebakaran Gambut</title>
+<meta name="description" content="Belajar membaca data sensor lahan gambut Sabangau dan menguji pemahaman lewat kuis berbasis data.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">🌿</span><div><b>Gambut Kita</b><small>Edukasi risiko kebakaran lahan gambut</small></div></div>
+</header>
+<nav id="tabs" aria-label="Menu utama">
+  <a href="#mulai">Mulai</a><a href="#data">Data</a><a href="#imputasi">Imputasi</a>
+  <a href="#risiko">Risiko</a><a href="#kuis">Kuis</a><a href="#metodologi">Metodologi</a>
+</nav>
+<main>
+  <section id="mulai" class="page">
+    <div class="hero">
+      <h1>Apa kabar gambut hari ini?</h1>
+      <p>Data sensor sering bolong dan angkanya sulit dibaca. Di sini kamu belajar mengubahnya menjadi tingkat risiko kebakaran, lalu menguji pemahamanmu lewat kuis yang soal-soalnya dihitung dari data nyata lahan gambut Sabangau.</p>
+    </div>
+    <div id="status" class="card"></div>
+    <h2>Jalur belajar</h2>
+    <div class="grid" id="steps"></div>
+    <p class="note">Aplikasi pembelajaran, <b>bukan</b> alat peringatan dini resmi.</p>
+  </section>
+
+  <section id="data" class="page">
+    <h2>1. Kenali datanya</h2>
+    <p>Dataset berisi <b id="n-obs"></b> pengamatan harian lahan gambut Sabangau, Kalimantan Tengah. Sensor sering terputus sehingga ada <b>data hilang</b> (pita merah di grafik, sel merah di tabel).</p>
+    <div class="seg" id="var-data"></div>
+    <div class="card"><div id="chart-data"></div></div>
+    <p class="note" id="missing-note"></p>
+    <details><summary>Lihat tabel data mentah</summary><div class="tablewrap" id="table"></div></details>
+  </section>
+
+  <section id="imputasi" class="page">
+    <h2>2. Menambal data yang hilang</h2>
+    <p><b>Imputasi</b> adalah menebak nilai yang hilang dari data di sekitarnya. <b>Interpolasi linier</b> menarik garis lurus antara dua titik terdekat. <b>Rata-rata bergerak</b> mengambil rata-rata nilai yang diketahui dalam jendela ±3 hari (diperlebar bila kosong).</p>
+    <div class="seg" id="var-imp"></div>
+    <div class="card"><div id="chart-imp"></div></div>
+    <h3>Mana yang lebih akurat?</h3>
+    <p>Kita sembunyikan acak ±10% nilai yang <i>diketahui</i>, tebak ulang dengan tiap metode, lalu bandingkan dengan nilai sebenarnya.</p>
+    <button id="reseed" class="btn">🎲 Acak ulang</button>
+    <div class="tablewrap"><table id="eval"></table></div>
+    <p id="eval-text" class="note"></p>
+    <button id="export" class="btn ghost">⬇️ Unduh data hasil imputasi (CSV)</button>
+  </section>
+
+  <section id="risiko" class="page">
+    <h2>3. Proyeksi &amp; tingkat risiko</h2>
+    <p>Muka air tanah (WT) diproyeksikan 4 hari ke depan memakai <b>regresi linier dari N hari terakhir</b>. Pilihan ini sengaja sederhana: untuk horizon pendek, tren lokal sudah cukup dan mudah dijelaskan; kelemahannya tidak menangkap hujan mendadak.</p>
+    <label class="lbl">N hari terakhir: <b id="n-val">14</b></label>
+    <input type="range" id="n-days" min="5" max="30" value="14">
+    <div class="card"><div id="chart-proj"></div></div>
+    <div class="grid" id="proj-cards"></div>
+    <h3>Aturan klasifikasi (transparan)</h3>
+    <div id="rules"></div>
+    <h3>Seperti apa sebaran kelas pada seluruh data?</h3>
+    <div id="dist"></div>
+  </section>
+
+  <section id="kuis" class="page">
+    <h2>4. Uji pemahamanmu</h2>
+    <p>Soal dihitung dari data yang sama dengan yang kamu pelajari tadi.</p>
+    <div id="quiz" class="card"></div>
+  </section>
+
+  <section id="metodologi" class="page">
+    <h2>5. Metodologi &amp; keterbatasan</h2>
+    <div id="metode" class="prose"></div>
+  </section>
+</main>
+<footer>UAS Sistem Informasi Kehutanan · Politeknik Pertanian Negeri Samarinda · Konsep 8: Kuis dan Edukasi Gambut</footer>
+<script src="data/data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

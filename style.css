@@ -1,0 +1,42 @@
+:root{--bg:#f5f0e6;--card:#fffdf8;--ink:#2b2119;--mute:#6f6257;--peat:#4a3426;--moss:#5a7d3a;--line:#e3d9c6;
+--c0:#3a8f5c;--c1:#d9a81f;--c2:#e07a2f;--c3:#c0392b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;color:var(--peat);line-height:1.25}
+h1{font-size:1.9rem;margin:.2em 0}h2{font-size:1.4rem;margin:1.2em 0 .4em}h3{font-size:1.1rem;margin:1.4em 0 .3em}
+.top{background:var(--peat);color:#fff;padding:.7rem 1rem}
+.brand{display:flex;gap:.7rem;align-items:center;max-width:860px;margin:auto}
+.brand small{display:block;opacity:.75;font-size:.78rem}.logo{font-size:1.8rem}
+#tabs{position:sticky;top:0;z-index:5;display:flex;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line);padding:0 .5rem;scrollbar-width:none}
+#tabs a{flex:none;padding:.75rem .9rem;color:var(--mute);text-decoration:none;font-weight:600;font-size:.92rem;border-bottom:3px solid transparent}
+#tabs a.on{color:var(--peat);border-color:var(--moss)}
+main{max-width:860px;margin:auto;padding:0 1rem 2rem}
+.page{display:none}.page.on{display:block}
+.hero{margin-top:1.2rem;padding:1.2rem;border-radius:16px;background:linear-gradient(135deg,#e9e1c9,#dfe8cc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1rem;margin:.8rem 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.7rem}
+.step{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:.9rem}
+.step b{display:block;color:var(--peat)}.step span{font-size:.88rem;color:var(--mute)}
+.badge{display:inline-block;padding:.25rem .8rem;border-radius:99px;color:#fff;font-weight:700}
+.c0{background:var(--c0)}.c1{background:var(--c1);color:#2b2119}.c2{background:var(--c2)}.c3{background:var(--c3)}
+.seg{display:flex;flex-wrap:wrap;gap:.4rem;margin:.6rem 0}
+.seg button,.btn{border:1px solid var(--moss);background:#fff;color:var(--moss);padding:.45rem .9rem;border-radius:99px;font:inherit;font-weight:600;cursor:pointer}
+.seg button.on,.btn{background:var(--moss);color:#fff}.btn.ghost{background:#fff;color:var(--moss);margin-top:.8rem}
+.note{font-size:.85rem;color:var(--mute)}.lbl{display:block;margin-top:.6rem}
+input[type=range]{width:100%;accent-color:var(--moss)}
+svg{width:100%;height:auto;display:block}svg text{font:11px system-ui;fill:var(--mute)}
+.tablewrap{overflow-x:auto;max-height:360px;overflow-y:auto;margin:.5rem 0}
+table{border-collapse:collapse;width:100%;font-size:.88rem;background:var(--card)}
+th,td{padding:.35rem .6rem;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{position:sticky;top:0;background:#efe7d4}td.miss{background:#f8d7d2;color:var(--c3);font-weight:600}
+td:first-child,th:first-child{text-align:left}tr.best td{background:#e4f0d8;font-weight:700}
+.rule{display:flex;gap:.6rem;align-items:flex-start;margin:.4rem 0}.rule .badge{min-width:5.5rem;text-align:center}
+.bar{display:flex;height:28px;border-radius:8px;overflow:hidden;margin:.5rem 0}.bar div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:.78rem;font-weight:700}
+.opt{display:block;width:100%;text-align:left;margin:.4rem 0;padding:.7rem .9rem;border:2px solid var(--line);background:#fff;border-radius:12px;font:inherit;cursor:pointer}
+.opt:hover:not(:disabled){border-color:var(--moss)}.opt.ok{border-color:var(--c0);background:#e4f0d8}.opt.no{border-color:var(--c3);background:#f8d7d2}
+.prog{height:6px;background:var(--line);border-radius:9px;overflow:hidden}.prog i{display:block;height:100%;background:var(--moss)}
+.fb{padding:.7rem;border-radius:10px;background:#f1ead9;margin-top:.6rem;font-size:.92rem}
+.prose p,.prose li{max-width:68ch}
+details{margin:.8rem 0}summary{cursor:pointer;font-weight:600;color:var(--peat)}
+footer{text-align:center;font-size:.78rem;color:var(--mute);padding:1.5rem 1rem}
+@media(min-width:700px){h1{font-size:2.3rem}}
